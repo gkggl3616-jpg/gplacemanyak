@@ -1,0 +1,55 @@
+name: Build SADIK ABI TV
+on:
+  push:
+    paths:
+      - '.github/workflows/sadik-tv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download licensed lion footage and roar
+        run: |
+          set -eu
+          curl --fail --location --retry 3 -A 'SadikAbiTV/1.0 (licensed Wikimedia media)' 'https://upload.wikimedia.org/wikipedia/commons/1/11/Ishikawa_Zoo_-_Animals_-_36_-_2016-04-22.webm' -o /tmp/lion.webm
+          curl --fail --location --retry 3 -A 'SadikAbiTV/1.0 (licensed Wikimedia media)' 'https://upload.wikimedia.org/wikipedia/commons/7/7d/Lion_raring-sound1TamilNadu178.ogg' -o /tmp/roar.ogg
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Render H264 and AAC channel
+        run: |
+          mkdir -p sadik-tv
+          ffmpeg -hide_banner -y -stream_loop -1 -i /tmp/lion.webm -stream_loop -1 -i /tmp/roar.ogg -t 24 -map 0:v:0 -map 1:a:0 -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25,drawbox=x=0:y=0:w=iw:h=130:color=black@0.55:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SADIK ABİ':fontsize=85:fontcolor=white:borderw=3:bordercolor=black:x=(w-tw)/2:y=18,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='♥   ♥   ♥':fontsize=95:fontcolor=red:borderw=2:bordercolor=white:x=(w-tw)/2:y=h-155:enable='lt(mod(t,1.6),0.8)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Footage MathieuMD / CC BY-SA 4.0':fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6:x=20:y=h-34" -c:v libx264 -preset fast -crf 25 -profile:v main -pix_fmt yuv420p -g 100 -keyint_min 100 -sc_threshold 0 -c:a aac -b:a 96k -ar 48000 -ac 2 -af volume=0.8 -f hls -hls_time 4 -hls_playlist_type vod -hls_segment_filename 'sadik-tv/part%02d.ts' sadik-tv/once.m3u8
+          python3 - <<'PY'
+          from pathlib import Path
+          folder = Path('sadik-tv')
+          lines = (folder/'once.m3u8').read_text().splitlines()
+          parts = [x for x in lines if x.startswith('#EXTINF:') or x.endswith('.ts')]
+          headers = ['#EXTM3U','#EXT-X-VERSION:3','#EXT-X-TARGETDURATION:5','#EXT-X-MEDIA-SEQUENCE:0','#EXT-X-PLAYLIST-TYPE:VOD']
+          body = []
+          for i in range(3600):
+              if i: body.append('#EXT-X-DISCONTINUITY')
+              body.extend(parts)
+          (folder/'channel.m3u8').write_text('\n'.join(headers+body+['#EXT-X-ENDLIST'])+'\n')
+          p = Path('SADIKABI.m3u')
+          lines = p.read_text().splitlines()
+          url = 'https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/channel.m3u8'
+          if url not in lines:
+              lines[17:17] = ['#EXTINF:-1 group-title="00 SADIKABI",SADIK ABI TV',url]
+              p.write_text('\n'.join(lines)+'\n')
+          PY
+          cat > sadik-tv/CREDITS.md <<'EOF'
+          Video adapted from [Ishikawa Zoo - Animals - 36 - 2016-04-22](https://commons.wikimedia.org/wiki/File:Ishikawa_Zoo_-_Animals_-_36_-_2016-04-22.webm) by MathieuMD, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Adaptations: crop, text, flashing hearts, soundtrack and repeated playback; adapted video under the same license.
+          Audio: [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg), public domain.
+          This is a repeated recording, not a real-time camera feed. The playlist lasts approximately 24 hours.
+          EOF
+      - name: Publish generated channel and playlist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sadik-tv SADIKABI.m3u
+          git commit -m "Publish SADIK ABI TV channel" || exit 0
+          git push
