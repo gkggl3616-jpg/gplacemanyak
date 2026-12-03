@@ -1,4 +1,4 @@
-name: Build SADIK ABI TV
+name: Build SADIK ABI MEME TV
 on:
   push:
     paths:
@@ -21,28 +21,30 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - name: Render H264 and AAC channel
         run: |
-          mkdir -p sadik-tv
-          ffmpeg -hide_banner -y -stream_loop -1 -i /tmp/lion.webm -stream_loop -1 -i /tmp/roar.ogg -t 24 -map 0:v:0 -map 1:a:0 -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25,drawbox=x=0:y=0:w=iw:h=130:color=black@0.55:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SADIK ABİ':fontsize=85:fontcolor=white:borderw=3:bordercolor=black:x=(w-tw)/2:y=18,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='♥   ♥   ♥':fontsize=95:fontcolor=red:borderw=2:bordercolor=white:x=(w-tw)/2:y=h-155:enable='lt(mod(t,1.6),0.8)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Footage MathieuMD / CC BY-SA 4.0':fontsize=18:fontcolor=white:box=1:boxcolor=black@0.6:x=20:y=h-34" -c:v libx264 -preset fast -crf 25 -profile:v main -pix_fmt yuv420p -g 100 -keyint_min 100 -sc_threshold 0 -c:a aac -b:a 96k -ar 48000 -ac 2 -af volume=0.8 -f hls -hls_time 4 -hls_playlist_type vod -hls_segment_filename 'sadik-tv/part%02d.ts' sadik-tv/once.m3u8
+          mkdir -p sadik-tv/meme-v3
+          ffmpeg -hide_banner -y -stream_loop -1 -i /tmp/lion.webm -stream_loop -1 -i /tmp/roar.ogg -t 32 -map 0:v:0 -map 1:a:0 -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=25,scale=1920:1080,zoompan=z='1.06+0.48*pow(max(0,1-abs(mod(on,200)-75)/22),2)+0.18*pow(max(0,1-abs(mod(on,200)-130)/15),2)':x='clip(iw/2-iw/zoom/2+20*sin(on*1.5)*max(0,1-abs(mod(on,200)-75)/22),0,iw-iw/zoom)':y='clip(ih/2-ih/zoom/2+12*cos(on*1.2)*max(0,1-abs(mod(on,200)-75)/22),0,ih-ih/zoom)':d=1:s=1280x720:fps=25,drawbox=x=0:y=0:w=iw:h=112:color=black@0.72:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='4K FULL HD SADIK ABI':fontsize=61:fontcolor=0xFFD34D:borderw=3:bordercolor=black:x=(w-tw)/2:y=14,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SADIK ABI TV  |  ASLAN MODE ON':fontsize=22:fontcolor=white:x=(w-tw)/2:y=84,drawbox=x=23:y=135:w=210:h=52:color=0xA00021@0.85:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='●  CANLI GIBI':fontsize=27:fontcolor=white:x=35:y=145,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='♥':fontsize=82:fontcolor=0xFF4B91:borderw=2:bordercolor=white:x=36+16*sin(t*2):y=240+80*sin(t*1.2):enable='lt(mod(t,2.4),1.6)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='♥':fontsize=95:fontcolor=0xFF3355:borderw=2:bordercolor=white:x=w-tw-45:y=310+100*cos(t*1.1):enable='lt(mod(t+0.8,2.4),1.6)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='♥  ♥  ♥':fontsize=55:fontcolor=0xFF73AC:borderw=2:bordercolor=white:x=(w-tw)/2:y=h-150+15*sin(t*3):enable='lt(mod(t,2.4),1.6)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='RAAAWR!':fontsize=122:fontcolor=0xFFCC44:borderw=6:bordercolor=black:x=(w-tw)/2:y=215+9*sin(t*16):enable='between(mod(t,8),2.7,3.6)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='KRAL GELDI!':fontsize=77:fontcolor=white:borderw=5:bordercolor=0x991122:x=(w-tw)/2:y=410:enable='between(t,4,7)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SADIK ABI APPROVED':fontsize=56:fontcolor=0xFFDD55:box=1:boxcolor=0x86143A@0.88:boxborderw=14:borderw=2:bordercolor=black:x=(w-tw)/2:y=430:enable='between(t,12,15)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='KUKREME SEVIYESI 9999':fontsize=55:fontcolor=0xFFD34D:borderw=4:bordercolor=black:x=(w-tw)/2:y=420:enable='between(t,20,23)',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='4K YETMEDI ABI':fontsize=76:fontcolor=white:borderw=5:bordercolor=black:x=(w-tw)/2:y=425:enable='between(t,28,31)',drawbox=x=0:y=h-48:w=iw:h=48:color=black@0.75:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SON DAKIKA: SADIK ABI YINE KUKREDI':fontsize=25:fontcolor=white:x=mod(w-t*100,w+tw)-tw:y=h-37,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='MathieuMD / CC BY-SA 4.0':fontsize=15:fontcolor=white:box=1:boxcolor=black@0.65:x=w-tw-12:y=h-69" -c:v libx264 -preset fast -crf 25 -profile:v main -pix_fmt yuv420p -g 100 -keyint_min 100 -sc_threshold 0 -c:a aac -b:a 96k -ar 48000 -ac 2 -af 'bass=g=5:f=110,volume=0.72,alimiter=limit=0.8' -f hls -hls_time 4 -hls_playlist_type vod -hls_segment_filename 'sadik-tv/meme-v3/part%02d.ts' sadik-tv/meme-v3/once.m3u8
           python3 - <<'PY'
           from pathlib import Path
-          folder = Path('sadik-tv')
+          folder = Path('sadik-tv/meme-v3')
           lines = (folder/'once.m3u8').read_text().splitlines()
           parts = [x for x in lines if x.startswith('#EXTINF:') or x.endswith('.ts')]
           headers = ['#EXTM3U','#EXT-X-VERSION:3','#EXT-X-TARGETDURATION:5','#EXT-X-MEDIA-SEQUENCE:0','#EXT-X-PLAYLIST-TYPE:VOD']
           body = []
-          for i in range(3600):
+          for i in range(2700):
               if i: body.append('#EXT-X-DISCONTINUITY')
               body.extend(parts)
           (folder/'channel.m3u8').write_text('\n'.join(headers+body+['#EXT-X-ENDLIST'])+'\n')
-          p = Path('SADIKABI.m3u')
-          lines = p.read_text().splitlines()
-          url = 'https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/channel.m3u8'
-          if url not in lines:
-              lines[17:17] = ['#EXTINF:-1 group-title="00 SADIKABI",SADIK ABI TV',url]
-              p.write_text('\n'.join(lines)+'\n')
+          old = 'https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/channel.m3u8'
+          new = 'https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/meme-v3/channel.m3u8'
+          for name in ('SADIKABI.m3u', 'SADIKABI_V2.m3u'):
+              p = Path(name)
+              data = p.read_text()
+              if old not in data and new not in data:
+                  raise RuntimeError('Missing special channel in ' + name)
+              p.write_text(data.replace(old, new))
           PY
-          cat > sadik-tv/CREDITS.md <<'EOF'
-          Video adapted from [Ishikawa Zoo - Animals - 36 - 2016-04-22](https://commons.wikimedia.org/wiki/File:Ishikawa_Zoo_-_Animals_-_36_-_2016-04-22.webm) by MathieuMD, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Adaptations: crop, text, flashing hearts, soundtrack and repeated playback; adapted video under the same license.
+          cat > sadik-tv/meme-v3/CREDITS.md <<'EOF'
+          Video adapted from [Ishikawa Zoo - Animals - 36 - 2016-04-22](https://commons.wikimedia.org/wiki/File:Ishikawa_Zoo_-_Animals_-_36_-_2016-04-22.webm) by MathieuMD, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Adaptations: crop, animated zoom, captions, pulsing hearts, filtered soundtrack and repeated playback; adapted video under the same license.
           Audio: [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg), public domain.
           This is a repeated recording, not a real-time camera feed. The playlist lasts approximately 24 hours.
           EOF
@@ -50,6 +52,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sadik-tv SADIKABI.m3u
-          git commit -m "Publish SADIK ABI TV channel" || exit 0
+          git add sadik-tv/meme-v3 SADIKABI.m3u SADIKABI_V2.m3u
+          git commit -m "Publish SADIK ABI meme V3 channel" || exit 0
           git push
