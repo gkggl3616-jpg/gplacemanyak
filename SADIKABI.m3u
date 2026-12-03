@@ -15,6 +15,8 @@ https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
 https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
 #EXTINF:-1 group-title="00 SADIKABI",Icel TV
 https://edge1.socialsmart.tv/iceltv/bant1/playlist.m3u8
+#EXTINF:-1 group-title="00 SADIKABI",SADIK ABI TV
+https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/channel.m3u8
 #EXTINF:-1 group-title="01 Ulusal",TRT 1
 https://tv-trt1.medya.trt.com.tr/master_720.m3u8
 #EXTINF:-1 group-title="01 Ulusal",Star TV
