@@ -135,7 +135,7 @@ for r in results:
 root[:]=root.findall('channel')+root.findall('programme')
 epgurl='https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/SADIKABI_V8_EPG.xml'
 def write(path,entries):
- Path(path).write_text('#EXTM3U x-tvg-url="'+epgurl+'" url-tvg="'+epgurl+'"\n"+''.join(i+'\n'+u+'\n' for i,u in entries),encoding='utf-8')
+ Path(path).write_text(f'#EXTM3U x-tvg-url="{epgurl}" url-tvg="{epgurl}"\n'+''.join(i+'\n'+u+'\n' for i,u in entries),encoding='utf-8')
 write('SADIKABI_V8.m3u',output)
 write('SADIKABI_V8_NO_EPG.m3u',noepg)
 ET.ElementTree(root).write('SADIKABI_V8_EPG.xml',encoding='utf-8',xml_declaration=True)
