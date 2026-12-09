@@ -1,0 +1,157 @@
+name: SADIKABI V7 second audit
+on:
+  push:
+    paths:
+      - '.github/workflows/sadik-audit-v7.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retest 20 unresolved channels with alternate sources
+        run: |
+          set -eu
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -u - <<'PY'
+          import re, subprocess, concurrent.futures, urllib.request, unicodedata, json, datetime
+          from urllib.parse import urlparse
+          from pathlib import Path
+          report=json.loads(Path('SADIKABI_V6_REPORT.json').read_text())
+          rows=report['results']
+          def norm(s):
+              s=s.casefold().replace('ı','i')
+              s=''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c))
+              s=re.sub(r'\([^)]*\)|\[[^]]*\]','',s)
+              s=re.sub(r'\b(?:hd|fhd|uhd|sd|1080p|720p|480p)\b','',s)
+              return re.sub(r'[^a-z0-9]','',s)
+          def attr(s,k):
+              m=re.search(r'\b'+k+r'="([^"]*)"',s)
+              return m.group(1) if m else ''
+          def channel_id(s):
+              return norm(attr(s,'tvg-id').split('@')[0].removesuffix('.tr'))
+          def parse(s):
+              info=None
+              for line in s.splitlines():
+                  line=line.strip()
+                  if line.startswith('#EXTINF:'): info=line
+                  elif info and line.startswith(('http://','https://')):
+                      yield info,line
+                      info=None
+          # Direct public broadcaster/CDN endpoints only; no proxies, credentials or restricted sources.
+          suffixes=('medya.trt.com.tr','daioncdn.net','ercdn.net','mncdn.com','duhnet.tv','ensonhaber.com','tgrthaber.com','sportstv.com.tr','cnbce.com','kralmuzik.com.tr','kanal7.com','tv8.com.tr','turkmedya.com.tr')
+          def allowed(u):
+              host=(urlparse(u).hostname or '').lower()
+              return any(host==s or host.endswith('.'+s) for s in suffixes)
+          sources=[
+            'https://iptv-org.github.io/iptv/countries/tr.m3u',
+            'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u',
+            'https://raw.githubusercontent.com/suphero/IPTV/master/TR.m3u8',
+            'https://raw.githubusercontent.com/erdodo/iptv/main/tv.m3u8',
+            'https://raw.githubusercontent.com/discevisita/iptv/main/tr.m3u',
+          ]
+          catalogue=[]
+          source_counts={}
+          for u in sources:
+              try:
+                  with urllib.request.urlopen(u,timeout=15) as f:
+                      data=f.read(8_000_000).decode('utf-8-sig',errors='replace')
+                  entries=list(parse(data))
+                  source_counts[u]=len(entries)
+                  catalogue.extend((a,b) for a,b in entries if allowed(b))
+              except Exception as e: source_counts[u]=str(e)
+          print('Sources:',source_counts,flush=True)
+          manual={
+             '360':['https://mn-nl.mncdn.com/360tv_live/smil:360tv.smil/playlist.m3u8','https://turkmedya-live.ercdn.net/tv360/tv360_1080p.m3u8','https://tv.ensonhaber.com/tv360/tv360.m3u8'],
+             'teve2':['https://live.duhnet.tv/S2/HLS_LIVE/teve2np/track_4_1000/playlist.m3u8'],
+             'CNBC-e':['https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e_1080p.m3u8'],
+             'Bloomberg HT':['https://tv.ensonhaber.com/bloomberght/bloomberght_720p.m3u8'],
+             '24 TV':['https://turkmedya-live.ercdn.net/tv24/tv24_720p.m3u8'],
+             'TLC':['https://dogus-live.daioncdn.net/tlc/tlc_720p.m3u8'],
+             'TRT Spor':['https://tv-trtspor1.medya.trt.com.tr/master.m3u8'],
+             'TRT Spor Yıldız':['https://tv-trtspor2.medya.trt.com.tr/master.m3u8'],
+             'TRT Çocuk':['https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8','https://tv-trtcocuk.medya.trt.com.tr/master_1080.m3u8'],
+             'TRT Belgesel':['https://tv-trtbelgesel.medya.trt.com.tr/master_720.m3u8','https://tv-trtbelgesel.medya.trt.com.tr/master_1080.m3u8'],
+          }
+          alias={'360':{'360','360tv','tv360'},'TV8.5':{'tv85','tv8bucuk'},'Kral Pop TV':{'kralpop','kralpoptv'},'Sports TV':{'sportstv','sporttv'}}
+          # Decode each stream, verify independent video/audio progress via FFmpeg filters.
+          def check(u):
+              cmd=['ffmpeg','-nostdin','-hide_banner','-loglevel','info','-threads','1','-rw_timeout','15000000',
+                   '-analyzeduration','6000000','-probesize','6000000','-i',u,'-t','20',
+                   '-map','0:v:0','-map','0:a:0','-vf','showinfo','-af','ashowinfo',
+                   '-c:v','wrapped_avframe','-c:a','pcm_s16le','-threads','1','-f','null','-']
+              try:
+                  p=subprocess.run(cmd,capture_output=True,text=True,timeout=65)
+                  v=[]; a=[]; sizes=set()
+                  for l in p.stderr.splitlines():
+                      if 'pts_time:' not in l: continue
+                      m=re.search(r'pts_time:([+-]?\d+(?:\.\d+)?)',l)
+                      if not m: continue
+                      t=float(m.group(1))
+                      if 'Parsed_ashowinfo' in l: a.append(t)
+                      elif 'Parsed_showinfo' in l:
+                          v.append(t)
+                          m2=re.search(r'\bs:(\d+x\d+)',l)
+                          if m2:sizes.add(m2.group(1))
+                  vd=max(v)-min(v) if v else 0
+                  ad=max(a)-min(a) if a else 0
+                  # A known timestamp/SEI warning alone does not prove a broken stream.
+                  warnings=[l.strip() for l in p.stderr.splitlines() if re.search(r'non-existing SPS|non monotonically increasing dts',l,re.I)]
+                  fatal=[l.strip() for l in p.stderr.splitlines() if re.search(r'error while decoding|invalid data found|corrupt decoded frame|error opening|conversion failed|server returned|decode_slice_header error|missing picture in access unit',l,re.I)]
+                  ok=p.returncode==0 and vd>=19 and ad>=19 and len(v)>=180 and not fatal
+                  return dict(url=u,ok=ok,video_seconds=round(vd,2),audio_seconds=round(ad,2),frames=len(v),resolutions=sorted(sizes),warnings=len(warnings),error='; '.join(fatal)[-500:] if fatal else (p.stderr[-350:] if not ok else ''))
+              except subprocess.TimeoutExpired:
+                  return dict(url=u,ok=False,error='65-second timeout')
+              except Exception as e:
+                  return dict(url=u,ok=False,error=str(e))
+          def audit(x):
+              if x['chosen']:
+                  return dict(number=x['number'],name=x['name'],info=x['info'],original=x['original'],chosen=x['chosen'],status='V6_PASS',attempts=[])
+              n=x['name']; ids={channel_id(x['info']),norm(n)}|alias.get(n,set())
+              opts=[]
+              def add(u):
+                  if u and allowed(u) and u not in opts: opts.append(u)
+              add(x['original'])
+              for u in manual.get(n,[]): add(u)
+              for info,u in catalogue:
+                  if channel_id(info) in ids or norm(info.rsplit(',',1)[-1]) in ids or norm(attr(info,'tvg-name')) in ids: add(u)
+              attempts=[]; chosen=None
+              for u in opts[:9]:
+                  result=check(u)
+                  attempts.append(result)
+                  if result['ok']:
+                      chosen=u
+                      break
+              status=('RETEST_PASS' if chosen==x['original'] else 'REPLACED') if chosen else 'UNVERIFIED'
+              print(n,status,len(attempts),flush=True)
+              return dict(number=x['number'],name=n,info=x['info'],original=x['original'],chosen=chosen,status=status,attempts=attempts)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+              out=list(pool.map(audit,rows))
+          header=Path('SADIKABI_V6.m3u').read_text().splitlines()[0]
+          passed=[x for x in out if x['chosen']]
+          failed=[x for x in out if not x['chosen']]
+          def write(name,items,keep_original=False):
+              Path(name).write_text(header+'\n'+''.join(x['info']+'\n'+(x['chosen'] or x['original'])+'\n' for x in items if x['chosen'] or keep_original),encoding='utf-8')
+          write('SADIKABI_V7.m3u',passed)
+          write('SADIKABI_V7_FULL.m3u',out,True)
+          write('SADIKABI_V7_BACKUP.m3u',failed,True)
+          now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          summary=dict(utc=now,total=len(out),verified=len(passed),remaining=len(failed),recovered=len(passed)-report['verified'],replaced=sum(x['status']=='REPLACED' for x in out),source_counts=source_counts,results=out)
+          Path('SADIKABI_V7_REPORT.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          md=['# SADIKABI V7 second audit',now,f'Passed (V6 + V7): {len(passed)}/{len(out)}; recovered: {summary["recovered"]}; still unverified: {len(failed)}','', 'Retested 20 unresolved channels; V6 passes retained without a new test. V7 requires decoded video and audio over at least 19 seconds each. Timestamp/SEI warnings are recorded, not automatically fatal. No visual human playback verification. Cloud geolocation may affect results.','', '| Channel | Result | Video seconds | Audio seconds | Resolution | Attempts |','|---|---|---:|---:|---|---:|']
+          for x in out:
+              a=x['attempts'][-1] if x['attempts'] else {}
+              md.append(f'| {x["name"]} | {x["status"]} | {a.get("video_seconds","—")} | {a.get("audio_seconds","—")} | {", ".join(a.get("resolutions",[]))} | {len(x["attempts"])} |')
+          Path('SADIKABI_V7_REPORT.md').write_text('\n'.join(md)+'\n',encoding='utf-8')
+          print({k:v for k,v in summary.items() if k not in ('results','source_counts')},flush=True)
+          PY
+      - name: Publish playlists and audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SADIKABI_V7*.m3u SADIKABI_V7_REPORT.*
+          git commit -m "Publish second 20-second channel audit V7" || exit 0
+          git push
