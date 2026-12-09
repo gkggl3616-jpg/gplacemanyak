@@ -1,0 +1,787 @@
+{
+  "utc": "2026-12-09T10:48:50.540467+00:00",
+  "total": 44,
+  "verified": 24,
+  "replaced": 2,
+  "unverified": 20,
+  "catalogue_entries": 187,
+  "catalogue_error": "",
+  "results": [
+    {
+      "number": 1,
+      "name": "Show TV",
+      "status": "OK",
+      "chosen": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
+      "attempts": [
+        {
+          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"ShowTV.tr\" tvg-name=\"Show TV\" group-title=\"00 SADIKABI\",Show TV",
+      "original": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
+    },
+    {
+      "number": 2,
+      "name": "ATV",
+      "status": "OK",
+      "chosen": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_720p.m3u8",
+      "attempts": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_720p.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 499,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"ATV.tr\" tvg-name=\"ATV\" group-title=\"00 SADIKABI\",ATV",
+      "original": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_720p.m3u8"
+    },
+    {
+      "number": 3,
+      "name": "DMAX",
+      "status": "REPLACED",
+      "chosen": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8",
+      "attempts": [
+        {
+          "url": "https://dogus-live.daioncdn.net/dmax/dmax.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x58a533662200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://dogus-live.daioncdn.net/dmax/dmax.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"DMAX.tr\" tvg-name=\"DMAX\" group-title=\"00 SADIKABI\",DMAX",
+      "original": "https://dogus-live.daioncdn.net/dmax/dmax.m3u8"
+    },
+    {
+      "number": 4,
+      "name": "Ilke TV",
+      "status": "OK",
+      "chosen": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8",
+      "attempts": [
+        {
+          "url": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 498,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"IlkeTV.tr\" tvg-name=\"Ilke TV\" group-title=\"00 SADIKABI\",Ilke TV",
+      "original": "https://stream.ilketv.com.tr/hls/ilkecanli.m3u8"
+    },
+    {
+      "number": 5,
+      "name": "Kanal D",
+      "status": "OK",
+      "chosen": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
+      "attempts": [
+        {
+          "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 499,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"KanalD.tr\" tvg-name=\"Kanal D\" group-title=\"00 SADIKABI\",Kanal D",
+      "original": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3"
+    },
+    {
+      "number": 6,
+      "name": "A2",
+      "status": "OK",
+      "chosen": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8",
+      "attempts": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"A2TV.tr\" tvg-name=\"A2\" group-title=\"00 SADIKABI\",A2",
+      "original": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8"
+    },
+    {
+      "number": 7,
+      "name": "Beyaz TV",
+      "status": "OK",
+      "chosen": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
+      "attempts": [
+        {
+          "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"BeyazTV.tr\" tvg-name=\"Beyaz TV\" group-title=\"00 SADIKABI\",Beyaz TV",
+      "original": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8"
+    },
+    {
+      "number": 8,
+      "name": "Icel TV",
+      "status": "OK",
+      "chosen": "https://edge1.socialsmart.tv/iceltv/bant1/playlist.m3u8",
+      "attempts": [
+        {
+          "url": "https://edge1.socialsmart.tv/iceltv/bant1/playlist.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 499,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"IcelTV.tr\" tvg-name=\"Icel TV\" group-title=\"00 SADIKABI\",Icel TV",
+      "original": "https://edge1.socialsmart.tv/iceltv/bant1/playlist.m3u8"
+    },
+    {
+      "number": 9,
+      "name": "4K FULL HD SADIK ABI",
+      "status": "OK",
+      "chosen": "https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/channel.m3u8",
+      "attempts": [
+        {
+          "url": "https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/channel.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"SadikAbi.custom\" tvg-name=\"4K FULL HD SADIK ABI\" group-title=\"00 SADIKABI\",4K FULL HD SADIK ABI",
+      "original": "https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/sadik-tv/channel.m3u8"
+    },
+    {
+      "number": 10,
+      "name": "TRT 1",
+      "status": "REPLACED",
+      "chosen": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
+      "attempts": [
+        {
+          "url": "https://tv-trt1.medya.trt.com.tr/master_720.m3u8",
+          "ok": false,
+          "seconds": 20.0,
+          "frames": 1000,
+          "error": "[null @ 0x583dce2339c0] Application provided invalid, non monotonically increasing dts to muxer in stream 1: 312 >= 312"
+        },
+        {
+          "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 1000,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRT1.tr\" tvg-name=\"TRT 1\" group-title=\"01 Ulusal\",TRT 1",
+      "original": "https://tv-trt1.medya.trt.com.tr/master_720.m3u8"
+    },
+    {
+      "number": 11,
+      "name": "Star TV",
+      "status": "OK",
+      "chosen": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
+      "attempts": [
+        {
+          "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 499,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"StarTV.tr\" tvg-name=\"Star TV\" group-title=\"01 Ulusal\",Star TV",
+      "original": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5"
+    },
+    {
+      "number": 12,
+      "name": "NOW",
+      "status": "OK",
+      "chosen": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8",
+      "attempts": [
+        {
+          "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"Now.tr\" tvg-name=\"NOW\" group-title=\"01 Ulusal\",NOW",
+      "original": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
+    },
+    {
+      "number": 13,
+      "name": "TV8",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "42s timeout"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TV8.tr\" tvg-name=\"TV8\" group-title=\"01 Ulusal\",TV8",
+      "original": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3"
+    },
+    {
+      "number": 14,
+      "name": "Kanal 7",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "42s timeout"
+        },
+        {
+          "url": "https://kanal7.blutv.com/blutv_kanal7_live/live.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x61ee27b07200] Error opening input: Server returned 4XX Client Error, but not one of 40{0,1,3,4}\nError opening input file https://kanal7.blutv.com/blutv_kanal7_live/live.m3u8.\nError opening input files: Server returned 4XX Client Error, but not one of 40{0,1,3,4}"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"Kanal7.tr\" tvg-name=\"Kanal 7\" group-title=\"01 Ulusal\",Kanal 7",
+      "original": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8"
+    },
+    {
+      "number": 15,
+      "name": "360",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://turkmedya-live.ercdn.net/tv360/tv360.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x609593aea200] Error opening input: Server returned 404 Not Found\nError opening input file https://turkmedya-live.ercdn.net/tv360/tv360.m3u8.\nError opening input files: Server returned 404 Not Found"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"360.tr\" tvg-name=\"360\" group-title=\"01 Ulusal\",360",
+      "original": "https://turkmedya-live.ercdn.net/tv360/tv360.m3u8"
+    },
+    {
+      "number": 16,
+      "name": "teve2",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://demiroren-live.daioncdn.net/teve2/teve2.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x569dad3f9200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://demiroren-live.daioncdn.net/teve2/teve2.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"Teve2.tr\" tvg-name=\"teve2\" group-title=\"01 Ulusal\",teve2",
+      "original": "https://demiroren-live.daioncdn.net/teve2/teve2.m3u8"
+    },
+    {
+      "number": 17,
+      "name": "CNBC-e",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8",
+          "ok": false,
+          "seconds": 10.53,
+          "frames": 0,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"CNBC-E.tr\" tvg-name=\"CNBC-e\" group-title=\"01 Ulusal\",CNBC-e",
+      "original": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8"
+    },
+    {
+      "number": 18,
+      "name": "TRT Türk",
+      "status": "OK",
+      "chosen": "https://tv-trtturk.medya.trt.com.tr/master.m3u8",
+      "attempts": [
+        {
+          "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTTurk.tr\" tvg-name=\"TRT Türk\" group-title=\"01 Ulusal\",TRT Türk",
+      "original": "https://tv-trtturk.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "number": 19,
+      "name": "TRT Spor",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x609bee7fd200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        },
+        {
+          "url": "https://corestream.siteyaptim.live/trt-spor/index.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[tcp @ 0x616bf75f0940] Failed to resolve hostname corestream.siteyaptim.live: Temporary failure in name resolution\n[in#0 @ 0x616bf75ed200] Error opening input: Input/output error\nError opening input file https://corestream.siteyaptim.live/trt-spor/index.m3u8.\nError opening input files: Input/output error"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTSpor.tr\" tvg-name=\"TRT Spor\" group-title=\"02 Spor\",TRT Spor",
+      "original": "https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8"
+    },
+    {
+      "number": 20,
+      "name": "A Spor",
+      "status": "OK",
+      "chosen": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+      "attempts": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"ASpor.tr\" tvg-name=\"A Spor\" group-title=\"02 Spor\",A Spor",
+      "original": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+    },
+    {
+      "number": 21,
+      "name": "Fenerbahçe TV",
+      "status": "OK",
+      "chosen": "http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
+      "attempts": [
+        {
+          "url": "http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8",
+          "ok": true,
+          "seconds": 19.96,
+          "frames": 499,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"FBTV.tr\" tvg-name=\"Fenerbahçe TV\" group-title=\"02 Spor\",Fenerbahçe TV",
+      "original": "http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8"
+    },
+    {
+      "number": 22,
+      "name": "HT Spor",
+      "status": "OK",
+      "chosen": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web",
+      "attempts": [
+        {
+          "url": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 499,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"HTSpor.tr\" tvg-name=\"HT Spor\" group-title=\"02 Spor\",HT Spor",
+      "original": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web"
+    },
+    {
+      "number": 23,
+      "name": "TRT Spor Yıldız",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv-trtspor2.medya.trt.com.tr/master_720.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x5a1b88f1a200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://tv-trtspor2.medya.trt.com.tr/master_720.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTSporYildiz.tr\" tvg-name=\"TRT Spor Yıldız\" group-title=\"02 Spor\",TRT Spor Yıldız",
+      "original": "https://tv-trtspor2.medya.trt.com.tr/master_720.m3u8"
+    },
+    {
+      "number": 24,
+      "name": "Sports TV",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://live.sportstv.com.tr/hls/low/sportstv.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[tls @ 0x5a85d9571600] Error in the pull function.\n[tls @ 0x5a85d9571600] IO error: End of file\n[in#0 @ 0x5a85d956e200] Error opening input: End of file\nError opening input file https://live.sportstv.com.tr/hls/low/sportstv.m3u8.\nError opening input files: End of file"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"SportsTV.tr\" tvg-name=\"Sports TV\" group-title=\"02 Spor\",Sports TV",
+      "original": "https://live.sportstv.com.tr/hls/low/sportstv.m3u8"
+    },
+    {
+      "number": 25,
+      "name": "TV8.5",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv8-live.daioncdn.net/tv8bucuk/tv8bucuk_1080p.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x63e3d3de9200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://tv8-live.daioncdn.net/tv8bucuk/tv8bucuk_1080p.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TV85.tr\" tvg-name=\"TV8.5\" group-title=\"02 Spor\",TV8.5",
+      "original": "https://tv8-live.daioncdn.net/tv8bucuk/tv8bucuk_1080p.m3u8"
+    },
+    {
+      "number": 26,
+      "name": "TRT Haber",
+      "status": "OK",
+      "chosen": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
+      "attempts": [
+        {
+          "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
+          "ok": true,
+          "seconds": 20.02,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTHaber.tr\" tvg-name=\"TRT Haber\" group-title=\"03 Haber\",TRT Haber",
+      "original": "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "number": 27,
+      "name": "NTV",
+      "status": "OK",
+      "chosen": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
+      "attempts": [
+        {
+          "url": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"NTV.tr\" tvg-name=\"NTV\" group-title=\"03 Haber\",NTV",
+      "original": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web"
+    },
+    {
+      "number": 28,
+      "name": "A Haber",
+      "status": "OK",
+      "chosen": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8",
+      "attempts": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"AHaber.tr\" tvg-name=\"A Haber\" group-title=\"03 Haber\",A Haber",
+      "original": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
+    },
+    {
+      "number": 29,
+      "name": "Habertürk",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
+          "ok": false,
+          "seconds": 20.0,
+          "frames": 497,
+          "error": "840] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x5cf279c3d6c0] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x5cf279c6bb00] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x5cf27a8a3340] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x5cf27aed6140] non-existing SPS 0 referenced in buffering period"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"HaberturkTV.tr\" tvg-name=\"Habertürk\" group-title=\"03 Haber\",Habertürk",
+      "original": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"
+    },
+    {
+      "number": 30,
+      "name": "Halk TV",
+      "status": "OK",
+      "chosen": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8",
+      "attempts": [
+        {
+          "url": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"HalkTV.tr\" tvg-name=\"Halk TV\" group-title=\"03 Haber\",Halk TV",
+      "original": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8"
+    },
+    {
+      "number": 31,
+      "name": "Haber Global",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8",
+          "ok": false,
+          "seconds": 20.0,
+          "frames": 498,
+          "error": "5c0] non-existing SPS 0 referenced in buffering period\n[NULL @ 0x59f5e8540300] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x59f5e7ede140] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x59f5e8510e40] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x59f5e8b43b00] non-existing SPS 0 referenced in buffering period"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"HaberGlobal.tr\" tvg-name=\"Haber Global\" group-title=\"03 Haber\",Haber Global",
+      "original": "https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8"
+    },
+    {
+      "number": 32,
+      "name": "TGRT Haber",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://canli.tgrthaber.com/tgrt.m3u8",
+          "ok": false,
+          "seconds": 20.0,
+          "frames": 495,
+          "error": "[NULL @ 0x64a38876df40] non-existing SPS 0 referenced in buffering period\n[h264 @ 0x64a388469b40] non-existing SPS 0 referenced in buffering period"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TGRTHaber.tr\" tvg-name=\"TGRT Haber\" group-title=\"03 Haber\",TGRT Haber",
+      "original": "https://canli.tgrthaber.com/tgrt.m3u8"
+    },
+    {
+      "number": 33,
+      "name": "24 TV",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://turkmedya-live.ercdn.net/tv24/tv24.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x649e79ebb200] Error opening input: Server returned 404 Not Found\nError opening input file https://turkmedya-live.ercdn.net/tv24/tv24.m3u8.\nError opening input files: Server returned 404 Not Found"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"24TV.tr\" tvg-name=\"24 TV\" group-title=\"03 Haber\",24 TV",
+      "original": "https://turkmedya-live.ercdn.net/tv24/tv24.m3u8"
+    },
+    {
+      "number": 34,
+      "name": "Bloomberg HT",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://ciner-live.daioncdn.net/bloomberght/bloomberght.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x57e0092e1200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://ciner-live.daioncdn.net/bloomberght/bloomberght.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"BloombergHT.tr\" tvg-name=\"Bloomberg HT\" group-title=\"03 Haber\",Bloomberg HT",
+      "original": "https://ciner-live.daioncdn.net/bloomberght/bloomberght.m3u8"
+    },
+    {
+      "number": 35,
+      "name": "TRT Çocuk",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x57cd0a33d200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://tv-trtcocuk.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTCocuk.tr\" tvg-name=\"TRT Çocuk\" group-title=\"04 Çocuk\",TRT Çocuk",
+      "original": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "number": 36,
+      "name": "Minika Çocuk",
+      "status": "OK",
+      "chosen": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8",
+      "attempts": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 499,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"MinikaCocuk.tr\" tvg-name=\"Minika Çocuk\" group-title=\"04 Çocuk\",Minika Çocuk",
+      "original": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8"
+    },
+    {
+      "number": 37,
+      "name": "Minika Go",
+      "status": "OK",
+      "chosen": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
+      "attempts": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"MinikaGo.tr\" tvg-name=\"Minika Go\" group-title=\"04 Çocuk\",Minika Go",
+      "original": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8"
+    },
+    {
+      "number": 38,
+      "name": "TRT Diyanet Çocuk",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8",
+          "ok": false,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": "[null @ 0x5ca3dfef2f80] Application provided invalid, non monotonically increasing dts to muxer in stream 1: 536 >= 536"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTDiyanetCocuk.tr\" tvg-name=\"TRT Diyanet Çocuk\" group-title=\"04 Çocuk\",TRT Diyanet Çocuk",
+      "original": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "number": 39,
+      "name": "TRT Belgesel",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x5d0325ac2200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTBelgesel.tr\" tvg-name=\"TRT Belgesel\" group-title=\"05 Belgesel ve Kültür\",TRT Belgesel",
+      "original": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "number": 40,
+      "name": "TRT 2",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://tv-trt2.medya.trt.com.tr/master_720.m3u8",
+          "ok": false,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": "[null @ 0x5c8ce0a52ec0] Application provided invalid, non monotonically increasing dts to muxer in stream 1: 672 >= 672"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRT2.tr\" tvg-name=\"TRT 2\" group-title=\"05 Belgesel ve Kültür\",TRT 2",
+      "original": "https://tv-trt2.medya.trt.com.tr/master_720.m3u8"
+    },
+    {
+      "number": 41,
+      "name": "TLC",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://dogus-live.daioncdn.net/tlc/tlc.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "[in#0 @ 0x60051d1cd200] Error opening input: Server returned 403 Forbidden (access denied)\nError opening input file https://dogus-live.daioncdn.net/tlc/tlc.m3u8.\nError opening input files: Server returned 403 Forbidden (access denied)"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TLC.tr\" tvg-name=\"TLC\" group-title=\"05 Belgesel ve Kültür\",TLC",
+      "original": "https://dogus-live.daioncdn.net/tlc/tlc.m3u8"
+    },
+    {
+      "number": 42,
+      "name": "TRT Müzik",
+      "status": "OK",
+      "chosen": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+      "attempts": [
+        {
+          "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"TRTMuzik.tr\" tvg-name=\"TRT Müzik\" group-title=\"06 Müzik\",TRT Müzik",
+      "original": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "number": 43,
+      "name": "Kral Pop TV",
+      "status": "UNVERIFIED",
+      "chosen": null,
+      "attempts": [
+        {
+          "url": "https://dogus-live.daioncdn.net/kralpoptv/playlist.m3u8",
+          "ok": false,
+          "seconds": 0,
+          "frames": 0,
+          "error": "Stream map '' matches no streams.\nTo ignore this, add a trailing '?' to the map.\nFailed to set value '0:v:0' for option 'map': Invalid argument\nError parsing options for output file -.\nError opening output files: Invalid argument"
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"KralPopTV.tr\" tvg-name=\"Kral Pop TV\" group-title=\"06 Müzik\",Kral Pop TV",
+      "original": "https://dogus-live.daioncdn.net/kralpoptv/playlist.m3u8"
+    },
+    {
+      "number": 44,
+      "name": "Dream Türk",
+      "status": "OK",
+      "chosen": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8",
+      "attempts": [
+        {
+          "url": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8",
+          "ok": true,
+          "seconds": 20.0,
+          "frames": 500,
+          "error": ""
+        }
+      ],
+      "info": "#EXTINF:-1 tvg-id=\"DreamTurk.tr\" tvg-name=\"Dream Türk\" group-title=\"06 Müzik\",Dream Türk",
+      "original": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8"
+    }
+  ]
+}
