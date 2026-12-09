@@ -1,0 +1,126 @@
+name: Verify SADIKABI V6 streams
+on:
+  push:
+    paths:
+      - '.github/workflows/sadik-audit-v6.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test existing and alternate public streams
+        run: |
+          set -eu
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 -u - <<'PY'
+          import re, subprocess, concurrent.futures, urllib.request, unicodedata, json, datetime, os
+          from pathlib import Path
+          def parse(s):
+              rows = []
+              info = None
+              for raw in s.splitlines():
+                  line = raw.strip()
+                  if line.startswith('#EXTINF:'):
+                      info = line
+                  elif info and line.startswith(('https://','http://')):
+                      rows.append((info, line))
+                      info = None
+              return rows
+          def attr(s, key):
+              m = re.search(r'\b'+re.escape(key)+r'="([^"]*)"',s)
+              return m.group(1) if m else ''
+          def name(s):
+              return s.rsplit(',',1)[-1].strip()
+          def norm(s):
+              s = s.casefold().replace('ı','i')
+              s = ''.join(c for c in unicodedata.normalize('NFKD',s) if not unicodedata.combining(c))
+              s = re.sub(r'\([^)]*\)', '', s)
+              return re.sub(r'[^a-z0-9]','',s)
+          aliases = {
+              'showtv':['ShowTV.tr'], 'atv':['ATV.tr'], 'ilketv':['IlkeTV.tr'],
+              'iceltv':['IcelTV.tr'], 'a2':['A2.tr','A2TV.tr'],
+              'now':['NOW.tr','NowTV.tr'], '360':['360TV.tr','360.tr'],
+              'cnbce':['CNBCe.tr'], 'fenerbahcetv':['FBTV.tr','FenerbahceTV.tr'],
+              'haberturk':['Haberturk.tr','HaberturkTV.tr'],
+              'tv85':['TV85.tr'], 'kralpoptv':['KralPopTV.tr'],
+              'minikago':['MinikaGO.tr'], 'trtcocuk':['TRTCocuk.tr'],
+          }
+          source=Path('SADIKABI_V5.m3u').read_text(encoding='utf-8')
+          rows=parse(source)
+          assert len(rows)==44, len(rows)
+          # Public catalogue only; no restricted services, credentials or proxy bypass.
+          catalogue=[]
+          catalogue_error=''
+          try:
+              req=urllib.request.Request('https://iptv-org.github.io/iptv/countries/tr.m3u',headers={'User-Agent':'SADIKABI public stream checker'})
+              with urllib.request.urlopen(req,timeout=20) as f:
+                  catalogue=parse(f.read().decode('utf-8-sig'))
+          except Exception as e:
+              catalogue_error=str(e)
+          print('Original:',len(rows),'Public catalogue:',len(catalogue),'Error:',catalogue_error,flush=True)
+          def check(url):
+              cmd=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-threads','1',
+                   '-rw_timeout','10000000','-i',url,'-t','20','-map','0:v:0','-map','0:a:0',
+                   '-c:v','wrapped_avframe','-c:a','pcm_s16le','-threads','1',
+                   '-progress','pipe:1','-nostats','-f','null','-']
+              try:
+                  p=subprocess.run(cmd,capture_output=True,text=True,timeout=42)
+                  times=[int(x)/1e6 for x in re.findall(r'^out_time_us=(\d+)$',p.stdout,re.M)]
+                  frames=[int(x) for x in re.findall(r'^frame=(\d+)$',p.stdout,re.M)]
+                  duration=max(times,default=0)
+                  count=max(frames,default=0)
+                  return {'url':url,'ok':p.returncode==0 and duration>=19.5 and count>=180 and not p.stderr.strip(),'seconds':round(duration,2),'frames':count,'error':p.stderr.strip()[-350:]}
+              except subprocess.TimeoutExpired:
+                  return {'url':url,'ok':False,'seconds':0,'frames':0,'error':'42s timeout'}
+              except Exception as e:
+                  return {'url':url,'ok':False,'seconds':0,'frames':0,'error':str(e)}
+          def audit(item):
+              i,(info,original)=item
+              n=name(info)
+              key=norm(n)
+              ids={attr(info,'tvg-id').casefold(),*(a.casefold() for a in aliases.get(key,[]))}
+              opts=[]
+              for c,u in catalogue:
+                  if attr(c,'tvg-id').casefold() in ids or norm(name(c))==key:
+                      if u!=original and u not in opts and ' ' not in u:
+                          opts.append(u)
+              attempts=[]
+              chosen=None
+              for url in [original]+opts[:4]:
+                  result=check(url)
+                  attempts.append(result)
+                  if result['ok']:
+                      chosen=url
+                      break
+              status='OK' if chosen==original else 'REPLACED' if chosen else 'UNVERIFIED'
+              print(f'{i+1:02d} {n}: {status} ({len(attempts)} test)',flush=True)
+              return {'number':i+1,'name':n,'status':status,'chosen':chosen,'attempts':attempts,'info':info,'original':original}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+              results=list(ex.map(audit,enumerate(rows)))
+          header=source.splitlines()[0]
+          verified=[x for x in results if x['chosen']]
+          unresolved=[x for x in results if not x['chosen']]
+          full=header+'\n'+''.join(x['info']+'\n'+(x['chosen'] or x['original'])+'\n' for x in results)
+          Path('SADIKABI_V6.m3u').write_text(full,encoding='utf-8')
+          Path('SADIKABI_V6_TESTED.m3u').write_text(header+'\n'+''.join(x['info']+'\n'+x['chosen']+'\n' for x in verified),encoding='utf-8')
+          now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          report={'utc':now,'total':len(results),'verified':len(verified),'replaced':sum(x['status']=='REPLACED' for x in results),'unverified':len(unresolved),'catalogue_entries':len(catalogue),'catalogue_error':catalogue_error,'results':results}
+          Path('SADIKABI_V6_REPORT.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          md=['# SADIKABI V6 stream audit',f'UTC: {now}',f'Passed: {len(verified)}/{len(results)}; Replaced: {report["replaced"]}; Unverified: {len(unresolved)}','', 'Test: 20 seconds decoded video and audio (at least 19.5s, 180 frames, no decoder errors). Cloud-region restrictions may cause false negatives. V6 retains unresolved sources; TESTED contains passes only.','', '| Channel | Status | Seconds | Frames | Attempts |','|---|---|---:|---:|---:|']
+          for x in results:
+              a=x['attempts'][-1]
+              md.append(f'| {x["name"]} | {x["status"]} | {a["seconds"]} | {a["frames"]} | {len(x["attempts"])} |')
+          Path('SADIKABI_V6_REPORT.md').write_text('\n'.join(md)+'\n',encoding='utf-8')
+          print(json.dumps({k:v for k,v in report.items() if k!='results'}),flush=True)
+          PY
+      - name: Publish tested results and playlists
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SADIKABI_V6.m3u SADIKABI_V6_TESTED.m3u SADIKABI_V6_REPORT.json SADIKABI_V6_REPORT.md
+          git commit -m "Publish SADIKABI V6 20-second stream audit" || exit 0
+          git push
