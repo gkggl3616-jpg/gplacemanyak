@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/sadik-audit-v8.yml'
+      - 'sadik-v8-audit.py'
   workflow_dispatch:
 permissions:
   contents: write
