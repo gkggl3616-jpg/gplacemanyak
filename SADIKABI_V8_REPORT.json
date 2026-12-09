@@ -1,0 +1,1358 @@
+{
+  "utc": "2026-12-09T12:23:30.236549+00:00",
+  "candidates": 100,
+  "retained": 33,
+  "new_with_epg": 0,
+  "new_without_epg": 30,
+  "total": 33,
+  "epg_matched": 0,
+  "epg_sources": {
+    "https://epg.tvcdn.net/guide/tr-guide.xml": "<urlopen error [Errno -2] Name or service not known>",
+    "https://www.open-epg.com/files/turkey3.xml": "HTTP Error 404: Not Found",
+    "https://raw.githubusercontent.com/ahmethascelik/epghost/main/xmltv.xml": 0,
+    "https://raw.githubusercontent.com/tecotv2025/Epg/main/tr-guide.xml": 0,
+    "https://streams.uzunmuhalefet.com/epg/tr.xml": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  "added": [],
+  "mapped": [],
+  "results": [
+    {
+      "name": "TV 100",
+      "key": "tv100",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Kanal D",
+      "key": "kanald",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "CNN Türk",
+      "key": "cnnturk",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "http://85.117.61.84/cnnturk/index.m3u8",
+          "ok": true,
+          "video": 19.8,
+          "audio": 20.02,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 499
+        }
+      ],
+      "chosen": "http://85.117.61.84/cnnturk/index.m3u8"
+    },
+    {
+      "name": "Show TV",
+      "key": "showtv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TRT 1",
+      "key": "trt1",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Star TV",
+      "key": "startv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "ATV",
+      "key": "atv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TRT Spor",
+      "key": "trtspor",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://tv-trtspor1.medya.trt.com.tr/master_720.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://tv-trtspor1.medya.trt.com.tr/master.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "TRT Haber",
+      "key": "trthaber",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Halk TV",
+      "key": "halktv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "A Spor",
+      "key": "aspor",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Sözcü TV",
+      "key": "sozcutv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Beyaz TV",
+      "key": "beyaztv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TV8",
+      "key": "tv8",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "NTV",
+      "key": "ntv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Habertürk",
+      "key": "haberturk",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "NOW",
+      "key": "now",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "A Haber",
+      "key": "ahaber",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Kanal 7",
+      "key": "kanal7",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8",
+          "ok": false,
+          "error": "Command '['ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'info', '-threads', '1', '-rw_timeout', '12000000', '-i', 'https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8', '-t', '20', '-map', '0:v:0', '-map', '0:a:0', '-vf', 'showinfo', '-af', 'ashowinfo', '-threads', '1', '-f', 'null', '-']' timed out after 55 seconds"
+        },
+        {
+          "url": "https://mn-nl.mncdn.com/blutv_kanal7/kanal7_sd.smil/playlist.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "Haber Global",
+      "key": "haberglobal",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "360",
+      "key": "360",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://turkmedya-live.ercdn.net/tv360/tv360.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://mn-nl.mncdn.com/360tv_live/smil:360tv.smil/playlist.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://turkmedya-live.ercdn.net/tv360/tv360_1080p.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://tv.ensonhaber.com/tv360/tv360.m3u8",
+          "ok": false,
+          "error": "Command '['ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'info', '-threads', '1', '-rw_timeout', '12000000', '-i', 'https://tv.ensonhaber.com/tv360/tv360.m3u8', '-t', '20', '-map', '0:v:0', '-map', '0:a:0', '-vf', 'showinfo', '-af', 'ashowinfo', '-threads', '1', '-f', 'null', '-']' timed out after 55 seconds"
+        }
+      ]
+    },
+    {
+      "name": "HT Spor",
+      "key": "htspor",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TRT Belgesel",
+      "key": "trtbelgesel",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://tv-trtbelgesel.medya.trt.com.tr/master_720.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://tv-trtbelgesel.medya.trt.com.tr/master_1080.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "http://tv-trtbelgesel.medya.trt.com.tr/master.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "DMAX",
+      "key": "dmax",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TLC",
+      "key": "tlc",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://dogus-live.daioncdn.net/tlc/tlc.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://dogus-live.daioncdn.net/tlc/tlc_720p.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "beIN Sports Haber",
+      "key": "beinsportshaber",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Fenerbahçe TV",
+      "key": "fenerbahcetv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TGRT Haber",
+      "key": "tgrthaber",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TV8.5",
+      "key": "tv85",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://tv8-live.daioncdn.net/tv8bucuk/tv8bucuk_1080p.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://mn-nl.mncdn.com/blutv_tv8_5/smil:tv8_5_sd.smil/playlist.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "Cartoon Network",
+      "key": "cartoonnetwork",
+      "epg": false,
+      "status": "NOT_ADDED_ACCESS_UNCONFIRMED",
+      "attempts": []
+    },
+    {
+      "name": "TRT Çocuk",
+      "key": "trtcocuk",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.02,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 502
+        }
+      ],
+      "chosen": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "name": "Sports TV",
+      "key": "sportstv",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://live.sportstv.com.tr/hls/low/sportstv.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://mn-nl.mncdn.com/blutv_sportstv/smil:sportstv_sd.smil/playlist.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "TRT Spor Yıldız",
+      "key": "trtsporyildiz",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor",
+          "ok": false,
+          "error": "Command '['ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'info', '-threads', '1', '-rw_timeout', '12000000', '-i', 'https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor', '-t', '20', '-map', '0:v:0', '-map', '0:a:0', '-vf', 'showinfo', '-af', 'ashowinfo', '-threads', '1', '-f', 'null', '-']' timed out after 55 seconds"
+        },
+        {
+          "url": "https://tv-trtspor2.medya.trt.com.tr/master_720.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://tv-trtspor2.medya.trt.com.tr/master.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "Tivibu Spor",
+      "key": "tivibuspor",
+      "epg": false,
+      "status": "NOT_ADDED_ACCESS_UNCONFIRMED",
+      "attempts": []
+    },
+    {
+      "name": "Cine 1",
+      "key": "cine1",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 1001
+        }
+      ],
+      "chosen": "https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8"
+    },
+    {
+      "name": "Bloomberg HT",
+      "key": "bloomberght",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TV4",
+      "key": "tv4",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://turkmedya-live.ercdn.net/tv4/tv4.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "Tivi 6",
+      "key": "tivi6",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_tivi6/tivi6/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 502
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_tivi6/tivi6/playlist.m3u8"
+    },
+    {
+      "name": "teve2",
+      "key": "teve2",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "A2",
+      "key": "a2",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TGRT Belgesel",
+      "key": "tgrtbelgesel",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtsxxkzwwuqtglive/broadcast_5fe462afc6a0e.smil/playlist.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "Yaban TV",
+      "key": "yabantv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "24 TV",
+      "key": "24tv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Ülke TV",
+      "key": "ulketv",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "http://217.174.229.138:8000/play/a0el",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "TRT Müzik",
+      "key": "trtmuzik",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "GZT TV",
+      "key": "gzttv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "TBMM TV",
+      "key": "tbmmtv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
+          "ok": true,
+          "video": 19.92,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 497
+        }
+      ],
+      "chosen": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8"
+    },
+    {
+      "name": "TJK TV",
+      "key": "tjktv",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://tjktv-live.tjk.org/tjktv.m3u8",
+          "ok": false,
+          "error": "Command '['ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'info', '-threads', '1', '-rw_timeout', '12000000', '-i', 'https://tjktv-live.tjk.org/tjktv.m3u8', '-t', '20', '-map', '0:v:0', '-map', '0:a:0', '-vf', 'showinfo', '-af', 'ashowinfo', '-threads', '1', '-f', 'null', '-']' timed out after 55 seconds"
+        }
+      ]
+    },
+    {
+      "name": "TRT 2",
+      "key": "trt2",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Kanal V",
+      "key": "kanalv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_kanalv/kanalv/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 1002
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_kanalv/kanalv/playlist.m3u8"
+    },
+    {
+      "name": "KRT TV",
+      "key": "krttv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Show Max",
+      "key": "showmax",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Akit TV",
+      "key": "akittv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Minika Çocuk",
+      "key": "minikacocuk",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Ilke TV",
+      "key": "ilketv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Bi Kanal",
+      "key": "bikanal",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8",
+          "ok": true,
+          "video": 19.92,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 467
+        }
+      ],
+      "chosen": "https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8"
+    },
+    {
+      "name": "TYT Türk",
+      "key": "tytturk",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Meltem TV",
+      "key": "meltemtv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://vhxyrsly.rocketcdn.com/meltemtv/playlist.m3u8",
+          "ok": true,
+          "video": 20.02,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 601
+        }
+      ],
+      "chosen": "https://vhxyrsly.rocketcdn.com/meltemtv/playlist.m3u8"
+    },
+    {
+      "name": "Flash Haber",
+      "key": "flashhaber",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8",
+          "ok": true,
+          "video": 19.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 476
+        }
+      ],
+      "chosen": "https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8"
+    },
+    {
+      "name": "Minika Go",
+      "key": "minikago",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Ulusal Kanal",
+      "key": "ulusalkanal",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Tele 1",
+      "key": "tele1",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://tele1-live.ercdn.net/tele1/tele1.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "Cem TV",
+      "key": "cemtv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "TV 41",
+      "key": "tv41",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "http://stream.taksimbilisim.com:1935/tv41/bant1/TV41.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "http://stream.taksimbilisim.com:1935/tv41/smil:tv41.smil/playlist.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_tv41/tv41/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 501
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_tv41/tv41/playlist.m3u8"
+    },
+    {
+      "name": "TVNET",
+      "key": "tvnet",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://tvnet-live.lg.mncdn.com/tvnet/tvnet/playlist.m3u8",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        }
+      ]
+    },
+    {
+      "name": "Ekotürk",
+      "key": "ekoturk",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://cdn.ekoturk.net/hls/master.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 404
+        }
+      ],
+      "chosen": "https://cdn.ekoturk.net/hls/master.m3u8"
+    },
+    {
+      "name": "TRT Diyanet Çocuk",
+      "key": "trtdiyanetcocuk",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "TRT Türk",
+      "key": "trtturk",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "Bengü Türk TV",
+      "key": "benguturktv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "http://185.234.111.229:8000/play/a05u",
+          "ok": false,
+          "video": 0,
+          "audio": 0,
+          "resolution": [],
+          "frames": 0
+        },
+        {
+          "url": "https://tv.ensonhaber.com/benguturk/benguturk.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 502
+        }
+      ],
+      "chosen": "https://tv.ensonhaber.com/benguturk/benguturk.m3u8"
+    },
+    {
+      "name": "Power Türk",
+      "key": "powerturk",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 502
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8"
+    },
+    {
+      "name": "Kanal 26",
+      "key": "kanal26",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_kanal26/kanal26/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 504
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_kanal26/kanal26/playlist.m3u8"
+    },
+    {
+      "name": "Can TV",
+      "key": "cantv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Tay TV",
+      "key": "taytv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Tempo TV",
+      "key": "tempotv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_tempotv/tempotv/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 504
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_tempotv/tempotv/playlist.m3u8"
+    },
+    {
+      "name": "Kanal 58",
+      "key": "kanal58",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_kanal58/kanal58/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 501
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_kanal58/kanal58/playlist.m3u8"
+    },
+    {
+      "name": "Kanal 7 Avrupa",
+      "key": "kanal7avrupa",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 482
+        }
+      ],
+      "chosen": "https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8"
+    },
+    {
+      "name": "Kon TV",
+      "key": "kontv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Lalegül TV",
+      "key": "lalegultv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://lbl.netmedya.net/hls/lalegultv.m3u8",
+          "ok": true,
+          "video": 19.92,
+          "audio": 20.02,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 499
+        }
+      ],
+      "chosen": "https://lbl.netmedya.net/hls/lalegultv.m3u8"
+    },
+    {
+      "name": "Haber 61",
+      "key": "haber61",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Spacetoon",
+      "key": "spacetoon",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "A Para",
+      "key": "apara",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 503
+        }
+      ],
+      "chosen": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8"
+    },
+    {
+      "name": "TRT Avaz",
+      "key": "trtavaz",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.02,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 501
+        }
+      ],
+      "chosen": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "name": "Yol TV",
+      "key": "yoltv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.yoltv.com/hls/stream.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 481
+        }
+      ],
+      "chosen": "https://live.yoltv.com/hls/stream.m3u8"
+    },
+    {
+      "name": "Çiftçi TV",
+      "key": "ciftcitv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 501
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8"
+    },
+    {
+      "name": "Diyanet TV",
+      "key": "diyanettv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 503
+        }
+      ],
+      "chosen": "https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8"
+    },
+    {
+      "name": "Köy TV",
+      "key": "koytv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "TV 5",
+      "key": "tv5",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "ES TV",
+      "key": "estv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://live.artidijitalmedya.com/artidijital_estv/estv/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1280x720"
+          ],
+          "frames": 1001
+        }
+      ],
+      "chosen": "https://live.artidijitalmedya.com/artidijital_estv/estv/playlist.m3u8"
+    },
+    {
+      "name": "Semerkand TV",
+      "key": "semerkandtv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtisvwurbfcyslive/broadcast_58d915bd40efc.smil/playlist.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 502
+        }
+      ],
+      "chosen": "https://b01c02nl.mediatriple.net/videoonlylive/mtisvwurbfcyslive/broadcast_58d915bd40efc.smil/playlist.m3u8"
+    },
+    {
+      "name": "Zarok TV",
+      "key": "zaroktv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8",
+          "ok": true,
+          "video": 19.92,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 500
+        }
+      ],
+      "chosen": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8"
+    },
+    {
+      "name": "Dost TV",
+      "key": "dosttv",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://dost.stream.emsal.im/tv/live.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "480x576"
+          ],
+          "frames": 504
+        }
+      ],
+      "chosen": "https://dost.stream.emsal.im/tv/live.m3u8"
+    },
+    {
+      "name": "Tarım TV",
+      "key": "tarimtv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "TRT Kürdi",
+      "key": "trtkurdi",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.02,
+          "resolution": [
+            "640x360"
+          ],
+          "frames": 518
+        }
+      ],
+      "chosen": "https://tv-trtkurdi.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "name": "Kanal 38",
+      "key": "kanal38",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "Ekol TV",
+      "key": "ekoltv",
+      "epg": false,
+      "status": "NO_PUBLIC_SOURCE",
+      "attempts": []
+    },
+    {
+      "name": "İçel TV",
+      "key": "iceltv",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    },
+    {
+      "name": "CNBC-e",
+      "key": "cnbce",
+      "epg": false,
+      "status": "FAILED",
+      "attempts": [
+        {
+          "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8",
+          "ok": false,
+          "video": 0.08,
+          "audio": 19.56,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 3
+        },
+        {
+          "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e_1080p.m3u8",
+          "ok": false,
+          "video": 0.08,
+          "audio": 19.56,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "name": "Show Türk",
+      "key": "showturk",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8",
+          "ok": true,
+          "video": 20.0,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 501
+        }
+      ],
+      "chosen": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8"
+    },
+    {
+      "name": "TRT World",
+      "key": "trtworld",
+      "epg": false,
+      "status": "PASS_NO_EPG",
+      "attempts": [
+        {
+          "url": "https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8",
+          "ok": false,
+          "error": "Command '['ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'info', '-threads', '1', '-rw_timeout', '12000000', '-i', 'https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8', '-t', '20', '-map', '0:v:0', '-map', '0:a:0', '-vf', 'showinfo', '-af', 'ashowinfo', '-threads', '1', '-f', 'null', '-']' timed out after 55 seconds"
+        },
+        {
+          "url": "https://cdn.pishow.tv/ott/live/266/master.m3u8",
+          "ok": false,
+          "video": 20.0,
+          "audio": 15.02,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 501
+        },
+        {
+          "url": "https://fta.ektv.in/live/416/master.m3u8",
+          "ok": true,
+          "video": 19.6,
+          "audio": 20.01,
+          "resolution": [
+            "1920x1080"
+          ],
+          "frames": 491
+        }
+      ],
+      "chosen": "https://fta.ektv.in/live/416/master.m3u8"
+    },
+    {
+      "name": "Dream Türk",
+      "key": "dreamturk",
+      "status": "V7_PASS",
+      "epg": false,
+      "attempts": []
+    }
+  ]
+}

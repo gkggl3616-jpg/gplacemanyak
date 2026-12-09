@@ -1,0 +1,61 @@
+#EXTM3U x-tvg-url="https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/SADIKABI_V8_EPG.xml" url-tvg="https://raw.githubusercontent.com/gkggl3616-jpg/gplacemanyak/main/SADIKABI_V8_EPG.xml"
+#EXTINF:-1 tvg-id="sadik.cnnturk" tvg-name="CNN Türk" group-title="07 Yeni Kanallar",CNN Türk
+http://85.117.61.84/cnnturk/index.m3u8
+#EXTINF:-1 tvg-id="sadik.trtcocuk" tvg-name="TRT Çocuk" group-title="07 Yeni Kanallar",TRT Çocuk
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="sadik.cine1" tvg-name="Cine 1" group-title="07 Yeni Kanallar",Cine 1
+https://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8
+#EXTINF:-1 tvg-id="sadik.tivi6" tvg-name="Tivi 6" group-title="07 Yeni Kanallar",Tivi 6
+https://live.artidijitalmedya.com/artidijital_tivi6/tivi6/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.tbmmtv" tvg-name="TBMM TV" group-title="07 Yeni Kanallar",TBMM TV
+https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8
+#EXTINF:-1 tvg-id="sadik.kanalv" tvg-name="Kanal V" group-title="07 Yeni Kanallar",Kanal V
+https://live.artidijitalmedya.com/artidijital_kanalv/kanalv/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.bikanal" tvg-name="Bi Kanal" group-title="07 Yeni Kanallar",Bi Kanal
+https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8
+#EXTINF:-1 tvg-id="sadik.meltemtv" tvg-name="Meltem TV" group-title="07 Yeni Kanallar",Meltem TV
+https://vhxyrsly.rocketcdn.com/meltemtv/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.flashhaber" tvg-name="Flash Haber" group-title="07 Yeni Kanallar",Flash Haber
+https://b01c02nl.mediatriple.net/videoonlylive/mtyycglqauzjhlive/broadcast_67c053c48829f.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.tv41" tvg-name="TV 41" group-title="07 Yeni Kanallar",TV 41
+https://live.artidijitalmedya.com/artidijital_tv41/tv41/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.ekoturk" tvg-name="Ekotürk" group-title="07 Yeni Kanallar",Ekotürk
+https://cdn.ekoturk.net/hls/master.m3u8
+#EXTINF:-1 tvg-id="sadik.benguturktv" tvg-name="Bengü Türk TV" group-title="07 Yeni Kanallar",Bengü Türk TV
+https://tv.ensonhaber.com/benguturk/benguturk.m3u8
+#EXTINF:-1 tvg-id="sadik.powerturk" tvg-name="Power Türk" group-title="07 Yeni Kanallar",Power Türk
+https://live.artidijitalmedya.com/artidijital_powerturktv/powerturktv/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.kanal26" tvg-name="Kanal 26" group-title="07 Yeni Kanallar",Kanal 26
+https://live.artidijitalmedya.com/artidijital_kanal26/kanal26/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.tempotv" tvg-name="Tempo TV" group-title="07 Yeni Kanallar",Tempo TV
+https://live.artidijitalmedya.com/artidijital_tempotv/tempotv/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.kanal58" tvg-name="Kanal 58" group-title="07 Yeni Kanallar",Kanal 58
+https://live.artidijitalmedya.com/artidijital_kanal58/kanal58/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.kanal7avrupa" tvg-name="Kanal 7 Avrupa" group-title="07 Yeni Kanallar",Kanal 7 Avrupa
+https://livetv.radyotvonline.net/kanal7live/kanal7avr/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.lalegultv" tvg-name="Lalegül TV" group-title="07 Yeni Kanallar",Lalegül TV
+https://lbl.netmedya.net/hls/lalegultv.m3u8
+#EXTINF:-1 tvg-id="sadik.apara" tvg-name="A Para" group-title="07 Yeni Kanallar",A Para
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8
+#EXTINF:-1 tvg-id="sadik.trtavaz" tvg-name="TRT Avaz" group-title="07 Yeni Kanallar",TRT Avaz
+https://tv-trtavaz.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="sadik.yoltv" tvg-name="Yol TV" group-title="07 Yeni Kanallar",Yol TV
+https://live.yoltv.com/hls/stream.m3u8
+#EXTINF:-1 tvg-id="sadik.ciftcitv" tvg-name="Çiftçi TV" group-title="07 Yeni Kanallar",Çiftçi TV
+https://live.artidijitalmedya.com/artidijital_ciftcitv/ciftcitv/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.diyanettv" tvg-name="Diyanet TV" group-title="07 Yeni Kanallar",Diyanet TV
+https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3bf95a47e07.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.estv" tvg-name="ES TV" group-title="07 Yeni Kanallar",ES TV
+https://live.artidijitalmedya.com/artidijital_estv/estv/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.semerkandtv" tvg-name="Semerkand TV" group-title="07 Yeni Kanallar",Semerkand TV
+https://b01c02nl.mediatriple.net/videoonlylive/mtisvwurbfcyslive/broadcast_58d915bd40efc.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="sadik.zaroktv" tvg-name="Zarok TV" group-title="07 Yeni Kanallar",Zarok TV
+https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8
+#EXTINF:-1 tvg-id="sadik.dosttv" tvg-name="Dost TV" group-title="07 Yeni Kanallar",Dost TV
+https://dost.stream.emsal.im/tv/live.m3u8
+#EXTINF:-1 tvg-id="sadik.trtkurdi" tvg-name="TRT Kürdi" group-title="07 Yeni Kanallar",TRT Kürdi
+https://tv-trtkurdi.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="sadik.showturk" tvg-name="Show Türk" group-title="07 Yeni Kanallar",Show Türk
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8
+#EXTINF:-1 tvg-id="sadik.trtworld" tvg-name="TRT World" group-title="07 Yeni Kanallar",TRT World
+https://fta.ektv.in/live/416/master.m3u8
